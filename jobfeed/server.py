@@ -19,7 +19,7 @@ def home() -> RedirectResponse:
 
 
 @app.get("/jobs")
-def get_jobs(city: str, q: str):
-    result = search(jobs, city=city,role_contains=q)
+def get_jobs(city: str | None = None, q: str | None = None):
+    result = search(jobs, city=city, role_contains=q)
     sorted_result = sorted(result, key=lambda job: job["posted_on"], reverse=True)
     return sorted_result
