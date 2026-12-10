@@ -1,0 +1,20 @@
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI
+
+from jobfeed.feed import load, search
+
+
+jobs_path = Path(__file__).resolve().parent.parent / "data" / "jobs.json"
+jobs = load(jobs_path)
+
+app = FastAPI()
+
+
+
+@app.get("/jobs")
+def get_jobs(city: str, q: str):
+    result = search(jobs, city=city,role_contains=q)
+    sorted_result = sorted(result, key=lambda job: job["posted_on"], reverse=True)
+    return sorted_result
